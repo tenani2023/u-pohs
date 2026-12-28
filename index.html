@@ -70,15 +70,12 @@ textarea{width:100%;border:1px solid #cbdbe5;padding:10px;font-size:16px;display
 <main id="home" hidden>
 <header class="top"><div class="limit"><div class="brand"><img id="mark" alt=""><span id="store"></span><small>ホームページのご提案</small></div><button class="soft note" data-icon="note">感想メモ</button></div></header>
 <div class="limit">
-<div class="intro"><div><h1>5つのデザイン案</h1><p>気になる案を開いて、買取事例やコラム、査定フォームの使い心地をお試しください。</p></div><button class="main" id="begin" data-end="arrow">A案から順に見る</button></div>
+<div class="intro"><div><h1>5つのデザイン案</h1><p>気になる案を開いて、買取事例やコラム、査定フォームの使い心地をお試しください。ブラウザの「戻る」で、この一覧に戻れます。</p></div><button class="main" id="begin" data-end="arrow">A案を見る</button></div>
 <div class="choices" id="choices"></div>
 <div class="foot"><div><strong>ご確認用の試作です。</strong> <span>査定内容は店舗に届きません。架空の情報でお試しください。</span><br>価格は2025年10月のチラシ掲載例です。<span>シエンタとヴェゼルを除く車両・人物・街の画像はイメージです。</span></div><div id="count"></div></div>
 </div></main>
 <main id="reader" hidden>
-<div class="bar"><div class="project"><button id="all" data-icon="tiles">一覧</button><span id="viewname"></span></div><nav aria-label="デザインを切り替える" id="switch" class="switch"></nav>
-<div class="project" style="justify-content:flex-end"><div class="mini"><button id="phone" class="desktop" data-icon="phone" aria-pressed="false">スマホ幅</button><button class="note" data-icon="note" aria-label="感想メモ">感想<span class="desktop">メモ</span></button></div></div></div>
 <div id="stage"><div id="wait" role="status"><span id="loading">読み込み中です</span><button class="soft" id="retry" hidden>もう一度開く</button></div></div>
-<div class="rail"><button id="prev" data-icon="back">前の案</button><span>試作版・店舗への送信なし</span><button id="next" data-end="arrow">次の案</button></div>
 </main>
 <dialog id="memo" aria-labelledby="title"><div class="dialoghead"><h2 id="title">感想メモ</h2><button id="close" data-icon="close" aria-label="閉じる"></button></div>
 <div class="inside"><p>項目ごとにお好みの案を選べます。別の案との組み合わせも、ぜひお聞かせください。</p><div id="questions"></div>
@@ -91,8 +88,11 @@ textarea{width:100%;border:1px solid #cbdbe5;padding:10px;font-size:16px;display
 'use strict';
 const el=id=>document.getElementById(id),labels=['湖畔のスタンダード','湖岸のシネマ','価格が見えるショールーム','家族の相談窓口','湖畔の小さな街'],
 blurbs=['青空と白い車を背景に、4つの項目からすぐに査定へ。','湖畔の夕景から、スクロールに合わせて光と写真が移り変わります。','車名を選ぶと、車の写真と条件、買取価格の例が切り替わります。','売却を迷っている方が、気になることから相談できます。','小さな車と一緒に、ひとつずつ質問に答えながら査定へ。'],
-abc='ABCDE',visited=new Set(),frames=new Map(),waiting=new Map(),cards=[],tabs=[];
+abc='ABCDE',visited=new Set(),frames=new Map(),waiting=new Map(),cards=[];
 let current=-1,key,homeY=0;
+const routeNow=()=>history.state?.view===current&&typeof history.state.route==='string'?history.state.route:'';
+const places=new Map(),ready=new Set();
+const sync=(f,i)=>{const to=routeNow();if((places.get(i)||'')===to)return;places.set(i,to);f.contentWindow?.postMessage({demoTo:to},'*')};
 const icon=x=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#s-'+x+'"/></svg>';
 for(const b of document.querySelectorAll('[data-icon]'))b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon));
 for(const b of document.querySelectorAll('[data-end]'))b.insertAdjacentHTML('beforeend',icon(b.dataset.end));
@@ -111,7 +111,6 @@ function build(g){
  const b=document.createElement('button');b.className='design';b.setAttribute('aria-label',abc[i]+'案　'+name+'を開く');
  b.innerHTML='<span class="shot"><img alt="" width="780" height="1688"></span><span class="caption"><span class="row"><span class="letter">'+abc[i]+'</span><span class="to">案を見る'+icon('arrow')+'</span></span><span class="label">'+name+'</span><span class="blurb">'+blurbs[i]+'</span></span>';
  b.querySelector('img').src='data:image/jpeg;base64,'+g.imgs[i];b.onclick=()=>choose(i);el('choices').append(b);cards.push(b);
- const tab=document.createElement('button');tab.textContent=abc[i];tab.setAttribute('aria-label',abc[i]+'案');tab.title=name;tab.onclick=()=>choose(i);tabs.push(tab);el('switch').append(tab);
  });
  el('lock').hidden=true;
  if('scrollRestoration' in history)history.scrollRestoration='manual';
@@ -124,7 +123,7 @@ function fetchFrame(i){
  const p=unlock(abc[i].toLowerCase()+'.bin').then(html=>{
  const f=document.createElement('iframe');f.setAttribute('title',abc[i]+'案　'+labels[i]);f.setAttribute('sandbox','allow-scripts allow-modals'+(i<2?' allow-forms':''));f.setAttribute('referrerpolicy','no-referrer');f.hidden=i!==current;
  const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
- f.addEventListener('load',()=>{if(i===current)el('wait').hidden=true},{once:true});
+ f.addEventListener('load',()=>{if(i===current){el('wait').hidden=true;ready.add(i);sync(f,i)}else ready.add(i)},{once:true});
  f.src=url;el('stage').prepend(f);frames.set(i,f);return f;
  }).finally(()=>waiting.delete(i));waiting.set(i,p);return p;
 }
@@ -138,15 +137,11 @@ function show(i){
  count();if(old>=0){window.scrollTo(0,homeY);cards[old].focus({preventScroll:true})}return;
  }
  window.scrollTo(0,0);
- el('viewname').textContent=abc[i]+'案　'+labels[i];
- tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
- el('prev').disabled=i===0;el('next').innerHTML=(i===4?'感想メモ':'次の案')+icon(i===4?'note':'arrow');
  el('wait').hidden=frames.has(i);el('loading').textContent=abc[i]+'案を読み込んでいます';el('retry').hidden=true;
  fetchFrame(i).then(f=>{
  if(current!==i)return;
- f.hidden=false;visited.add(i);cards[i].classList.add('done');count();
+ f.hidden=false;if(ready.has(i))sync(f,i);f.focus({preventScroll:true});visited.add(i);cards[i].classList.add('done');count();
  }).catch(()=>{if(current===i){el('wait').hidden=false;el('loading').textContent='読み込めませんでした。通信状況をご確認ください。';el('retry').hidden=false}});
- if(old<0)tabs[i].focus({preventScroll:true});
 }
 function choose(i){
  if(i===current||i<0||i>=5)return;
@@ -154,11 +149,14 @@ function choose(i){
  try{if(first)history.pushState({view:i},'');else history.replaceState({view:i},'')}catch{}
  show(i);
 }
+window.addEventListener('message',ev=>{
+ const d=ev.data,f=frames.get(current);
+ if(!f||ev.source!==f.contentWindow||typeof d?.demoRoute!=='string'||!d.demoRoute.startsWith('#/'))return;
+ places.set(current,d.demoRoute);
+ try{history[d.how==='push'?'pushState':'replaceState']({view:current,route:d.demoRoute},'')}catch{}
+});
 window.addEventListener('popstate',ev=>{if(key)show(Number.isInteger(ev.state?.view)?ev.state.view:-1)});
-el('all').onclick=()=>{if(history.state?.view===current)history.back();else show(-1)};
 el('begin').onclick=()=>choose(0);el('retry').onclick=()=>show(current);
-el('prev').onclick=()=>choose(current-1);el('next').onclick=()=>current===4?openMemo():choose(current+1);
-el('phone').onclick=()=>el('phone').setAttribute('aria-pressed',el('stage').classList.toggle('narrow'));
 el('reload').onclick=()=>location.reload();
 const questions=['最初に惹かれた案','お店らしさを感じた案','査定を頼みやすい案','基本にしたい案'],answers=[-1,-1,-1,-1];
 const fields=['第一印象','写真','文字の雰囲気','色','査定の操作','事例の見せ方','コラム','動き'];
