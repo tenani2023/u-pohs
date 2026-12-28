@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; frame-src 'self' blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>ホームページのデザイン案｜ご確認用</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#102a44;--link:#00769c;--aqua:#00b9db;--muted:#536a7d;--line:#d9e5ec;--paper:#f3f8fb;--margin:clamp(20px,4.5vw,86px);color:var(--ink);background:var(--paper);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-size:15px;line-height:1.6}
+*{box-sizing:border-box}body,h1,h2,p,figure,fieldset{margin:0}button,textarea{font:inherit;color:inherit}button{border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;min-height:44px;background:none;font-weight:650;line-height:1.4;touch-action:manipulation;border-radius:9px;padding:0 14px;white-space:nowrap}button:focus-visible,textarea:focus-visible{outline:3px solid #d57b03;outline-offset:3px}button:disabled{opacity:.35;cursor:default}button svg{width:19px;height:19px;stroke-width:1.8;flex:none}button:hover:not(:disabled){background:#e6f3f8}button.soft{background:white;border:1px solid #cddbe4}button.main{background:var(--ink);color:white;padding:0 21px;min-height:48px}button.main:hover{background:#135777}button.main svg{margin-left:9px}button:active:not(:disabled){transform:translateY(1px)}
+[hidden]{display:none!important}
+.limit{width:min(100% - var(--margin)*2,1530px);margin:0 auto}
+.top{background:white;border-bottom:1px solid var(--line)}
+.top .limit,.brand,.intro,.project,.switch,.mini,.bar,.foot,.row,.rail,.dialoghead,.notearea{display:flex;align-items:center}
+.top .limit{justify-content:space-between;min-height:76px}
+.brand{font-weight:750;font-size:19px;letter-spacing:.015em;gap:12px;white-space:nowrap}
+.brand img{width:45px;height:auto}.brand small{font-weight:550;color:var(--muted);font-size:13px;margin-left:6px;padding-left:19px;border-left:1px solid var(--line);line-height:1.4}
+.intro{justify-content:space-between;align-items:flex-end;padding:clamp(27px,4.4vh,60px) 0 28px;gap:20px}
+h1{font-size:clamp(28px,2.55vw,44px);line-height:1.4;font-weight:750;letter-spacing:.025em}
+.intro p{font-size:14px;margin-top:9px;color:var(--muted);line-height:1.8}
+.choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(13px,1.6vw,30px)}
+.design{display:flex;position:relative;flex-direction:column;align-items:stretch;width:100%;font-size:14px;white-space:normal;overflow:hidden;min-height:0;text-align:left;padding:0;border:1px solid #d5e3ec;border-radius:14px;box-shadow:0 5px 14px #193c5308;background:white;gap:0;transition:transform .22s,border-color .22s,box-shadow .22s}
+.design .shot{display:block;position:relative;overflow:hidden;aspect-ratio:390/820;background:#e7eff4;border-bottom:1px solid #e1e9ed}
+.shot img{display:block;width:100%;height:auto}
+.design .caption{display:flex;flex-direction:column;gap:7px;padding:15px 15px 18px;flex:1}
+.row{justify-content:space-between;gap:8px}
+.letter{font-size:18px;font-weight:750;display:inline-flex;align-items:center;line-height:1;gap:9px}
+.letter:before{content:"";width:4px;height:17px;background:var(--aqua)}
+.to{font-weight:600;display:flex;gap:6px;align-items:center;color:var(--link);font-size:12px}
+.to svg{width:16px}.label{letter-spacing:.01em;font-weight:700;font-size:clamp(13px,1.1vw,18px);line-height:1.6;text-wrap:balance}
+.blurb{display:none;font-size:12px;line-height:1.8;color:var(--muted);font-weight:450}
+.done .letter:after{content:"確認済み";color:var(--link);font-size:11px;font-weight:500}
+@media(hover:hover){.design:hover:not(:disabled){transform:translateY(-5px);border-color:#55b1cb;box-shadow:0 12px 26px #20587718;background:white}}
+.foot{padding:24px 0 38px;gap:24px;justify-content:space-between;color:var(--muted);font-size:13px;line-height:1.75}.foot strong{color:var(--ink);font-weight:650}
+.foot span{display:inline-block}.foot #count{text-align:right;flex-shrink:0;font-variant-numeric:tabular-nums}
+#reader{height:100vh;height:100dvh;display:flex;flex-direction:column;background:#e8eff4}
+.bar{background:var(--ink);color:white;justify-content:space-between;padding:6px clamp(8px,1.5vw,24px);gap:12px}
+.bar button{color:white;font-size:14px}.bar button:hover:not(:disabled){background:#264765}
+.bar .switch button{width:45px;font-size:16px;padding:0}.bar button[aria-pressed=true],.bar button[aria-pressed=true]:hover{background:white;color:var(--ink)}
+.bar .switch{gap:3px}.bar .project{flex:1;gap:18px}
+#viewname{font-size:14px;font-weight:600;line-height:1.5}
+.mini{gap:5px}
+#stage{position:relative;flex:1;min-height:0;display:flex;justify-content:center}
+#stage iframe{width:100%;height:100%;display:block;border:0;background:white}
+#stage.narrow iframe{max-width:390px;box-shadow:0 0 0 1px #c9dae5}
+#wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:15px;background:white}
+.rail{justify-content:space-between;padding:0 clamp(12px,2vw,34px) env(safe-area-inset-bottom);background:white;border-top:1px solid var(--line);font-size:13px}
+.rail button{min-height:45px;font-size:14px}.rail button:last-child{color:var(--link)}
+.rail span{color:var(--muted)}.mobile{display:none}
+#lock{min-height:80vh;display:grid;place-content:center;justify-items:center;text-align:center;gap:16px;padding:22px}#lock h1{font-size:25px}#lock p{color:var(--muted);max-width:410px}
+.dialoghead{position:sticky;top:0;justify-content:space-between;background:white;border-bottom:1px solid var(--line);padding:10px 22px;z-index:2}dialog h2{font-size:20px}
+dialog{padding:0;color:var(--ink);width:min(568px,calc(100vw - 26px));max-height:88vh;max-height:90dvh;border:0;border-radius:18px;overscroll-behavior:contain;box-shadow:0 18px 80px #102a4433}dialog::backdrop{background:rgba(9,29,48,.58)}
+.inside{padding:18px 24px 24px}.inside p{color:var(--muted);font-size:13px;line-height:1.7}
+fieldset{border:none;padding:0;min-width:0;margin:19px 0}legend,.field{font-size:14px;padding:0;font-weight:650;display:block}.pick{display:flex;gap:7px;margin-top:7px}.pick button{border:1px solid #cbdbe5;border-radius:7px;padding:0;flex:1;min-width:0}.pick button[aria-pressed=true]{color:white;background:var(--link);border-color:var(--link)}
+textarea{width:100%;border:1px solid #cbdbe5;padding:10px;font-size:16px;display:block;border-radius:8px;margin:8px 0 12px;resize:vertical;font-weight:400}.notearea{justify-content:space-between;gap:6px}#status{margin-top:12px}
+.details{border-top:1px solid var(--line);padding:11px 0 7px;font-size:14px}.details summary{cursor:pointer;padding:7px 0}.ct{display:flex;gap:6px 12px;flex-wrap:wrap}.ct label{min-height:38px;display:flex;gap:5px;align-items:center}.ct input{width:17px;height:17px;accent-color:var(--link)}
+@media(max-width:1110px){:root{--margin:24px}.design .caption{padding:13px 10px}.bar .project{gap:4px}.bar .switch button{width:39px}#viewname{display:none}.brand small{display:none}.done .letter:after{content:"✓"}}
+@media(min-width:761px) and (max-width:960px){.choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.label{font-size:15px}}
+@media(max-width:760px){:root{--margin:18px}.top .limit{min-height:64px}.brand{font-size:16px;gap:8px}.brand img{width:36px}.top button{font-size:13px;padding:0 10px;gap:5px}.intro{padding:24px 0 18px;display:block}.intro p{font-size:13px;margin-top:7px}.intro .main{display:none}h1{font-size:26px}.choices{display:flex;flex-direction:column;gap:14px}.design{flex-direction:row;align-items:stretch;border-radius:12px}.design .shot{width:43%;max-width:205px;aspect-ratio:390/780;flex:none;border-right:1px solid var(--line);border-bottom:0}.design .caption{position:relative;padding:18px clamp(12px,4vw,23px) 50px;gap:14px;justify-content:center}.letter{font-size:22px;gap:8px}.letter:before{height:20px}.to{position:absolute;bottom:20px;left:clamp(12px,4vw,23px);font-size:14px}.label{font-size:clamp(16px,4.2vw,20px);letter-spacing:0;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}.blurb{display:block;font-size:clamp(12px,3.5vw,15px)}.done .letter:after{content:"確認済み";margin-left:3px}.foot{align-items:flex-start;gap:10px;flex-direction:column;font-size:12px}.foot #count{order:-1}.bar{gap:3px;padding:4px 5px;justify-content:space-between}.bar button{padding:0 7px;gap:5px;font-size:13px}.bar button svg{width:17px}.bar .switch{gap:1px;flex:1;max-width:320px}.bar .switch button{flex:1;width:auto;min-width:0;min-height:44px;font-size:15px}.bar .project{flex:0 0 auto}.desktop{display:none!important}.mobile{display:inline}.rail{font-size:11px;padding:0 4px env(safe-area-inset-bottom);gap:0}.rail button{font-size:13px;min-height:44px;padding:0 6px;gap:2px}.rail button svg{width:16px}.inside{padding:15px}.dialoghead{padding:8px 12px}.notearea button{padding:0 11px;font-size:14px}.bar .mini{gap:0}}
+@media(max-width:360px){:root{--margin:12px}.design .caption{gap:7px}.label{font-size:15px}.bar button{padding:0 5px}.rail button{font-size:12px}.rail{font-size:10px}.to{bottom:12px}.brand{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="s-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol><symbol id="s-back" viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7"/></symbol><symbol id="s-tiles" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol><symbol id="s-note" viewBox="0 0 24 24"><path d="M14 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8M18 3l3 3-10 10-4 1 1-4z"/></symbol><symbol id="s-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></symbol><symbol id="s-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol></svg>
+<main id="lock"><h1 id="lockTitle">デザインのご確認</h1><p id="message">共有されたURLを、末尾まで含めて開いてください。</p><noscript>ブラウザのJavaScriptを有効にしてください。</noscript><button id="reload" hidden class="soft">再読み込み</button></main>
+<main id="home" hidden>
+<header class="top"><div class="limit"><div class="brand"><img id="mark" alt=""><span id="store"></span><small>ホームページのご提案</small></div><button class="soft note" data-icon="note">感想メモ</button></div></header>
+<div class="limit">
+<div class="intro"><div><h1>5つのデザイン案</h1><p>気になる案を開いて、買取事例やコラム、査定フォームの使い心地をお試しください。</p></div><button class="main" id="begin" data-end="arrow">A案から順に見る</button></div>
+<div class="choices" id="choices"></div>
+<div class="foot"><div><strong>ご確認用の試作です。</strong> <span>査定内容は店舗に届きません。架空の情報でお試しください。</span><br>価格は2025年10月のチラシ掲載例です。<span>シエンタとヴェゼルを除く車両・人物・街の画像はイメージです。</span></div><div id="count"></div></div>
+</div></main>
+<main id="reader" hidden>
+<div class="bar"><div class="project"><button id="all" data-icon="tiles">一覧</button><span id="viewname"></span></div><nav aria-label="デザインを切り替える" id="switch" class="switch"></nav>
+<div class="project" style="justify-content:flex-end"><div class="mini"><button id="phone" class="desktop" data-icon="phone" aria-pressed="false">スマホ幅</button><button class="note" data-icon="note" aria-label="感想メモ">感想<span class="desktop">メモ</span></button></div></div></div>
+<div id="stage"><div id="wait" role="status"><span id="loading">読み込み中です</span><button class="soft" id="retry" hidden>もう一度開く</button></div></div>
+<div class="rail"><button id="prev" data-icon="back">前の案</button><span>試作版・店舗への送信なし</span><button id="next" data-end="arrow">次の案</button></div>
+</main>
+<dialog id="memo" aria-labelledby="title"><div class="dialoghead"><h2 id="title">感想メモ</h2><button id="close" data-icon="close" aria-label="閉じる"></button></div>
+<div class="inside"><p>項目ごとにお好みの案を選べます。別の案との組み合わせも、ぜひお聞かせください。</p><div id="questions"></div>
+<details class="details"><summary>各案から取り入れたいところを選ぶ</summary><div id="elements"></div></details>
+<label class="field">気に入った点や、変えたいところ<textarea id="comment" rows="3" placeholder="例　写真は○案、査定の進め方は△案が好きです。"></textarea></label>
+<p>このメモは自動送信されません。閉じても残りますが、再読み込みで消えます。連絡先は記入しないでください。</p>
+<div class="notearea" style="margin-top:16px"><button id="return" class="soft">比較に戻る</button><button id="copy" class="main">回答文をコピー</button></div>
+<p id="status" role="status"></p><textarea id="result" hidden aria-label="共有用の回答文" readonly rows="8"></textarea></div></dialog>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),labels=['湖畔のスタンダード','湖岸のシネマ','価格が見えるショールーム','家族の相談窓口','湖畔の小さな街'],
+blurbs=['青空と白い車を背景に、4つの項目からすぐに査定へ。','湖畔の夕景から、スクロールに合わせて光と写真が移り変わります。','車名を選ぶと、車の写真と条件、買取価格の例が切り替わります。','売却を迷っている方が、気になることから相談できます。','小さな車と一緒に、ひとつずつ質問に答えながら査定へ。'],
+abc='ABCDE',visited=new Set(),frames=new Map(),waiting=new Map(),cards=[],tabs=[];
+let current=-1,key,homeY=0;
+const icon=x=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#s-'+x+'"/></svg>';
+for(const b of document.querySelectorAll('[data-icon]'))b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon));
+for(const b of document.querySelectorAll('[data-end]'))b.insertAdjacentHTML('beforeend',icon(b.dataset.end));
+const address=location.hash.slice(1);
+async function unlock(name){
+ const r=await fetch('./'+name,{credentials:'omit',referrerPolicy:'no-referrer'});
+ if(!r.ok)throw Error('load');
+ const bytes=new Uint8Array(await r.arrayBuffer());
+ const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData:new TextEncoder().encode('review:1:'+name)},key,bytes.slice(12));
+ return new TextDecoder().decode(data);
+}
+function build(g){
+ el('mark').src='data:image/png;base64,'+g.logo;el('store').textContent=g.store;
+ document.title=g.store+'｜ホームページのデザイン案';
+ labels.forEach((name,i)=>{
+ const b=document.createElement('button');b.className='design';b.setAttribute('aria-label',abc[i]+'案　'+name+'を開く');
+ b.innerHTML='<span class="shot"><img alt="" width="780" height="1688"></span><span class="caption"><span class="row"><span class="letter">'+abc[i]+'</span><span class="to">案を見る'+icon('arrow')+'</span></span><span class="label">'+name+'</span><span class="blurb">'+blurbs[i]+'</span></span>';
+ b.querySelector('img').src='data:image/jpeg;base64,'+g.imgs[i];b.onclick=()=>choose(i);el('choices').append(b);cards.push(b);
+ const tab=document.createElement('button');tab.textContent=abc[i];tab.setAttribute('aria-label',abc[i]+'案');tab.title=name;tab.onclick=()=>choose(i);tabs.push(tab);el('switch').append(tab);
+ });
+ el('lock').hidden=true;
+ if('scrollRestoration' in history)history.scrollRestoration='manual';
+ show(Number.isInteger(history.state?.view)?history.state.view:-1);
+}
+function count(){el('count').textContent=visited.size===5?'5案すべてを確認しました':'確認済み　'+visited.size+' / 5 案'}
+function fetchFrame(i){
+ if(frames.has(i))return Promise.resolve(frames.get(i));
+ if(waiting.has(i))return waiting.get(i);
+ const p=unlock(abc[i].toLowerCase()+'.bin').then(html=>{
+ const f=document.createElement('iframe');f.setAttribute('title',abc[i]+'案　'+labels[i]);f.setAttribute('sandbox','allow-scripts allow-modals'+(i<2?' allow-forms':''));f.setAttribute('referrerpolicy','no-referrer');f.hidden=i!==current;
+ const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+ f.addEventListener('load',()=>{if(i===current)el('wait').hidden=true},{once:true});
+ f.src=url;el('stage').prepend(f);frames.set(i,f);return f;
+ }).finally(()=>waiting.delete(i));waiting.set(i,p);return p;
+}
+function show(i){
+ const old=current;current=i;
+ const home=i<0;
+ el('home').hidden=!home;el('reader').hidden=home;
+ document.body.style.overflow=home?'':'hidden';
+ for(const [j,f] of frames)f.hidden=i!==j;
+ if(home){
+ count();if(old>=0){window.scrollTo(0,homeY);cards[old].focus({preventScroll:true})}return;
+ }
+ window.scrollTo(0,0);
+ el('viewname').textContent=abc[i]+'案　'+labels[i];
+ tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+ el('prev').disabled=i===0;el('next').innerHTML=(i===4?'感想メモ':'次の案')+icon(i===4?'note':'arrow');
+ el('wait').hidden=frames.has(i);el('loading').textContent=abc[i]+'案を読み込んでいます';el('retry').hidden=true;
+ fetchFrame(i).then(f=>{
+ if(current!==i)return;
+ f.hidden=false;visited.add(i);cards[i].classList.add('done');count();
+ }).catch(()=>{if(current===i){el('wait').hidden=false;el('loading').textContent='読み込めませんでした。通信状況をご確認ください。';el('retry').hidden=false}});
+ if(old<0)tabs[i].focus({preventScroll:true});
+}
+function choose(i){
+ if(i===current||i<0||i>=5)return;
+ const first=current<0;if(first)homeY=window.scrollY;
+ try{if(first)history.pushState({view:i},'');else history.replaceState({view:i},'')}catch{}
+ show(i);
+}
+window.addEventListener('popstate',ev=>{if(key)show(Number.isInteger(ev.state?.view)?ev.state.view:-1)});
+el('all').onclick=()=>{if(history.state?.view===current)history.back();else show(-1)};
+el('begin').onclick=()=>choose(0);el('retry').onclick=()=>show(current);
+el('prev').onclick=()=>choose(current-1);el('next').onclick=()=>current===4?openMemo():choose(current+1);
+el('phone').onclick=()=>el('phone').setAttribute('aria-pressed',el('stage').classList.toggle('narrow'));
+el('reload').onclick=()=>location.reload();
+const questions=['最初に惹かれた案','お店らしさを感じた案','査定を頼みやすい案','基本にしたい案'],answers=[-1,-1,-1,-1];
+const fields=['第一印象','写真','文字の雰囲気','色','査定の操作','事例の見せ方','コラム','動き'];
+function invalidate(){el('status').textContent='';el('result').hidden=true;el('result').value=''}
+questions.forEach((title,j)=>{
+ const fs=document.createElement('fieldset');fs.innerHTML='<legend>'+title+'</legend><div class="pick"></div>';el('questions').append(fs);
+ for(const [i,l] of [...abc].entries()){
+ const b=document.createElement('button');b.textContent=l;b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{answers[j]=answers[j]===i?-1:i;fs.querySelectorAll('button').forEach((bt,h)=>bt.setAttribute('aria-pressed',String(answers[j]===h)));invalidate()};fs.lastChild.append(b);
+ }
+});
+for(const l of abc){
+ const fs=document.createElement('fieldset');fs.innerHTML='<legend>'+l+'案</legend><div class="ct"></div>';el('elements').append(fs);
+ for(const label of fields){const row=document.createElement('label');row.innerHTML='<input type="checkbox" name="'+l+'" value="'+label+'">'+label;fs.lastChild.append(row)}
+}
+function openMemo(){el('memo').showModal()}
+document.querySelectorAll('.note').forEach(b=>b.onclick=openMemo);
+el('return').onclick=el('close').onclick=()=>el('memo').close();
+el('memo').addEventListener('input',invalidate);
+el('copy').onclick=async()=>{
+ const picks=[...abc].map(l=>[l,[...document.getElementsByName(l)].filter(t=>t.checked).map(t=>t.value).join('、')]).filter(p=>p[1]);
+ const rows=[el('store').textContent+'　デザインの感想',...questions.map((q,i)=>q+'　'+(answers[i]<0?'未回答':abc[answers[i]]+'案'))];
+ if(picks.length)rows.push('','取り入れたいところ',...picks.map(([l,s])=>l+'案　'+s));
+ if(el('comment').value.trim())rows.push('',el('comment').value.trim());
+ const str=rows.join('\n');el('result').value=str;el('result').hidden=false;
+ try{await navigator.clipboard.writeText(str);el('status').textContent='コピーしました。メッセージに貼り付けてお使いください。'}catch{el('result').focus();el('result').select();el('status').textContent='下の回答文を選択してコピーしてください。'}
+ el('result').scrollIntoView({block:'nearest'});
+};
+(async()=>{
+ if(!/^[a-zA-Z0-9_-]{43}$/.test(address))return;
+ try{
+ el('message').textContent='5つのデザイン案を用意しています。';
+ const raw=Uint8Array.from(atob(address.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0));
+ key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+ build(JSON.parse(await unlock('guide.bin')));
+ }catch{el('lockTitle').textContent='ページを開けませんでした';el('message').textContent='最新の共有URLを末尾まで含めて、SafariまたはChromeで開いてください。';el('reload').hidden=false}
+})();
+</script></body></html>
